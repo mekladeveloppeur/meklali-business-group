@@ -8,3 +8,4 @@ venv/
 *.log
 /staticfiles/
 .env
+node_modules/

@@ -27,7 +27,7 @@ class ShopTests(TestCase):
         })
         self.assertRedirects(response, "/admin/shop/product/")
         self.client.logout()
-        for url in ("/", "/produits/", "/produits/?q=rob", "/categorie/fashion/", "/produit/robe/"):
+        for url in ("/boutique/", "/boutique/produits/", "/boutique/produits/?q=rob", "/boutique/categorie/fashion/", "/boutique/produit/robe/"):
             self.assertContains(self.client.get(url), "Robe")
 
     def test_photo_reduite_et_servie_depuis_la_base(self):
@@ -39,7 +39,7 @@ class ShopTests(TestCase):
 
     def test_nom_en_arabe_ne_casse_pas_la_boutique(self):
         Product.objects.create(category=self.category, name="ساعة", price=100, image=photo())
-        self.assertEqual(self.client.get("/produits/").status_code, 200)
+        self.assertEqual(self.client.get("/boutique/produits/").status_code, 200)
 
     def test_admin_protege(self):
         self.assertEqual(self.client.get("/admin/shop/product/").status_code, 302)

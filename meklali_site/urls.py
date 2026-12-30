@@ -22,5 +22,6 @@ from shop.views import media_file
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('media/<path:name>', media_file, name='media_file'),
-    path('', include('shop.urls')),
+    path('boutique/', include('shop.urls')),
+    path('', include('gestion.urls')),
 ]
