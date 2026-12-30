@@ -1,53 +1,24 @@
 {
  "transactions": [
-  {"txn_no":"SO-2026001","date":"2026-02-03","type":"Sale","client":"Abay Construction PLC","supplier":"","product":"Portland Cement 50kg","unit":"bags","quantity":800,"unit_cost":9.5,"freight":400,"taxes":250,"other_costs":60,"selling_price":13,"discount":0,"amount_paid":8000},
-  {"txn_no":"PO-2026002","date":"2026-02-06","type":"Purchase","client":"","supplier":"Horizon Cement Co.","product":"Portland Cement 50kg","unit":"bags","quantity":1200,"unit_cost":9.2,"freight":600,"taxes":300,"other_costs":100,"selling_price":0,"discount":0,"amount_paid":0},
-  {"txn_no":"SO-2026003","date":"2026-02-11","type":"Sale","client":"Highland Builders","supplier":"","product":"Steel Rebar 12mm","unit":"tons","quantity":12,"unit_cost":780,"freight":900,"taxes":540,"other_costs":200,"selling_price":940,"discount":400,"amount_paid":8000},
-  {"txn_no":"PO-2026004","date":"2026-02-18","type":"Purchase","client":"","supplier":"Addis Steel Mills","product":"Steel Rebar 12mm","unit":"tons","quantity":20,"unit_cost":760,"freight":1200,"taxes":720,"other_costs":0,"selling_price":0,"discount":0,"amount_paid":6000},
-  {"txn_no":"SO-2026005","date":"2026-03-02","type":"Sale","client":"Zewditu Retail Center","supplier":"","product":"Exterior Paint 20L","unit":"drums","quantity":40,"unit_cost":58,"freight":120,"taxes":90,"other_costs":40,"selling_price":79,"discount":0,"amount_paid":2600},
-  {"txn_no":"SO-2026006","date":"2026-03-09","type":"Sale","client":"Green Hills Estate","supplier":"","product":"Corrugated Roofing Sheet","unit":"pcs","quantity":350,"unit_cost":7.2,"freight":300,"taxes":210,"other_costs":90,"selling_price":10.5,"discount":150,"amount_paid":2500},
-  {"txn_no":"PO-2026007","date":"2026-03-15","type":"Purchase","client":"","supplier":"Blue Nile Traders","product":"Corrugated Roofing Sheet","unit":"pcs","quantity":500,"unit_cost":6.9,"freight":350,"taxes":240,"other_costs":60,"selling_price":0,"discount":0,"amount_paid":1200},
-  {"txn_no":"SO-2026008","date":"2026-03-22","type":"Sale","client":"Sunshine Hardware","supplier":"","product":"PVC Pipe 4-inch","unit":"pcs","quantity":600,"unit_cost":6.4,"freight":150,"taxes":96,"other_costs":40,"selling_price":9.2,"discount":100,"amount_paid":2400},
-  {"txn_no":"PO-2026009","date":"2026-04-04","type":"Purchase","client":"","supplier":"Rift Valley Timber","product":"Marine Plywood 18mm","unit":"sheets","quantity":300,"unit_cost":21.5,"freight":400,"taxes":258,"other_costs":70,"selling_price":0,"discount":0,"amount_paid":2800},
-  {"txn_no":"SO-2026010","date":"2026-04-10","type":"Sale","client":"Nile Valley Developers","supplier":"","product":"Marine Plywood 18mm","unit":"sheets","quantity":180,"unit_cost":22,"freight":200,"taxes":158.4,"other_costs":40,"selling_price":31,"discount":0,"amount_paid":2200},
-  {"txn_no":"SO-2026011","date":"2026-04-19","type":"Sale","client":"Abay Construction PLC","supplier":"","product":"River Sand","unit":"m³","quantity":90,"unit_cost":14,"freight":90,"taxes":63,"other_costs":20,"selling_price":19,"discount":0,"amount_paid":1000},
-  {"txn_no":"PO-2026012","date":"2026-05-05","type":"Purchase","client":"","supplier":"Addis Steel Mills","product":"Electrical Cable 2.5mm","unit":"rolls","quantity":40,"unit_cost":62,"freight":60,"taxes":48,"other_costs":10,"selling_price":0,"discount":0,"amount_paid":1800},
-  {"txn_no":"SO-2026013","date":"2026-05-12","type":"Sale","client":"Highland Builders","supplier":"","product":"Electrical Cable 2.5mm","unit":"rolls","quantity":22,"unit_cost":64,"freight":40,"taxes":39.2,"other_costs":20,"selling_price":89,"discount":0,"amount_paid":1958},
-  {"txn_no":"PO-2026014","date":"2026-05-20","type":"Purchase","client":"","supplier":"Horizon Cement Co.","product":"Clay Bricks","unit":"pcs","quantity":4000,"unit_cost":0.3,"freight":150,"taxes":96,"other_costs":40,"selling_price":0,"discount":0,"amount_paid":900},
-  {"txn_no":"SO-2026015","date":"2026-06-02","type":"Sale","client":"Zewditu Retail Center","supplier":"","product":"Clay Bricks","unit":"pcs","quantity":3200,"unit_cost":0.32,"freight":60,"taxes":76.8,"other_costs":20,"selling_price":0.48,"discount":30,"amount_paid":900},
-  {"txn_no":"SO-2026016","date":"2026-06-14","type":"Sale","client":"Green Hills Estate","supplier":"","product":"Crushed Gravel","unit":"m³","quantity":70,"unit_cost":16,"freight":70,"taxes":49,"other_costs":15,"selling_price":22,"discount":0,"amount_paid":700},
-  {"txn_no":"PO-2026017","date":"2026-06-25","type":"Purchase","client":"","supplier":"Blue Nile Traders","product":"PVC Pipe 4-inch","unit":"pcs","quantity":800,"unit_cost":6.1,"freight":180,"taxes":128,"other_costs":40,"selling_price":0,"discount":0,"amount_paid":1500},
-  {"txn_no":"SO-2026018","date":"2026-07-08","type":"Sale","client":"Nile Valley Developers","supplier":"","product":"Portland Cement 50kg","unit":"bags","quantity":950,"unit_cost":9.5,"freight":350,"taxes":285,"other_costs":70,"selling_price":13,"discount":200,"amount_paid":5000},
-  {"txn_no":"SO-2026019","date":"2026-07-19","type":"Sale","client":"Sunshine Hardware","supplier":"","product":"Exterior Paint 20L","unit":"drums","quantity":30,"unit_cost":58,"freight":90,"taxes":67.2,"other_costs":30,"selling_price":79,"discount":0,"amount_paid":1580},
-  {"txn_no":"PO-2026020","date":"2026-08-06","type":"Purchase","client":"","supplier":"Rift Valley Timber","product":"Marine Plywood 18mm","unit":"sheets","quantity":220,"unit_cost":22.5,"freight":260,"taxes":148.5,"other_costs":30,"selling_price":0,"discount":0,"amount_paid":2000},
-  {"txn_no":"SO-2026021","date":"2026-08-14","type":"Sale","client":"Abay Construction PLC","supplier":"","product":"Steel Rebar 12mm","unit":"tons","quantity":9,"unit_cost":780,"freight":700,"taxes":405,"other_costs":150,"selling_price":940,"discount":300,"amount_paid":4000},
-  {"txn_no":"SO-2026022","date":"2026-08-22","type":"Sale","client":"Highland Builders","supplier":"","product":"Corrugated Roofing Sheet","unit":"pcs","quantity":420,"unit_cost":7.2,"freight":320,"taxes":234.4,"other_costs":80,"selling_price":10.5,"discount":0,"amount_paid":3000}
+  {"txn_no": "SO-2026001", "date": "2026-02-03", "type": "Sale", "client": "Abay Construction PLC", "supplier": "", "product": "Portland Cement 50kg", "unit": "bags", "quantity": 800, "unit_cost": 9.5, "freight": 400, "taxes": 250, "other_costs": 60, "selling_price": 13, "discount": 0, "amount_paid": 8000},
+  {"txn_no": "PO-2026002", "date": "2026-02-06", "type": "Purchase", "client": "", "supplier": "Horizon Cement Co.", "product": "Portland Cement 50kg", "unit": "bags", "quantity": 1200, "unit_cost": 9.2, "freight": 600, "taxes": 300, "other_costs": 100, "selling_price": 0, "discount": 0, "amount_paid": 0},
+  {"txn_no": "SO-2026003", "date": "2026-02-11", "type": "Sale", "client": "Highland Builders", "supplier": "", "product": "Steel Rebar 12mm", "unit": "tons", "quantity": 12, "unit_cost": 780, "freight": 900, "taxes": 540, "other_costs": 200, "selling_price": 940, "discount": 400, "amount_paid": 8000},
+  {"txn_no": "SO-2026004", "date": "2026-03-02", "type": "Sale", "client": "Zewditu Retail Center", "supplier": "", "product": "Exterior Paint 20L", "unit": "drums", "quantity": 40, "unit_cost": 58, "freight": 120, "taxes": 90, "other_costs": 40, "selling_price": 79, "discount": 0, "amount_paid": 2600}
  ],
  "products": [
-  {"name":"Portland Cement 50kg","code":"MB-CEM-001","category":"Building Materials","quantity":420,"unit":"bags","purchase_price":9.5,"selling_price":13,"min_stock":100},
-  {"name":"Steel Rebar 12mm","code":"MB-STL-002","category":"Steel & Metal","quantity":38,"unit":"tons","purchase_price":780,"selling_price":940,"min_stock":40},
-  {"name":"Marine Plywood 18mm","code":"MB-PLY-003","category":"Timber","quantity":260,"unit":"sheets","purchase_price":22,"selling_price":31,"min_stock":80},
-  {"name":"Exterior Paint 20L","code":"MB-PNT-004","category":"Finishing","quantity":64,"unit":"drums","purchase_price":58,"selling_price":79,"min_stock":60},
-  {"name":"Corrugated Roofing Sheet","code":"MB-ROF-005","category":"Roofing","quantity":910,"unit":"pcs","purchase_price":7.2,"selling_price":10.5,"min_stock":200},
-  {"name":"River Sand","code":"MB-SND-006","category":"Aggregates","quantity":145,"unit":"m³","purchase_price":14,"selling_price":19,"min_stock":50},
-  {"name":"Crushed Gravel","code":"MB-GRV-007","category":"Aggregates","quantity":132,"unit":"m³","purchase_price":16,"selling_price":22,"min_stock":50},
-  {"name":"Electrical Cable 2.5mm","code":"MB-ELC-008","category":"Electrical","quantity":27,"unit":"rolls","purchase_price":64,"selling_price":89,"min_stock":30},
-  {"name":"PVC Pipe 4-inch","code":"MB-PVC-009","category":"Plumbing","quantity":310,"unit":"pcs","purchase_price":6.4,"selling_price":9.2,"min_stock":100},
-  {"name":"Clay Bricks","code":"MB-BRK-010","category":"Building Materials","quantity":5200,"unit":"pcs","purchase_price":0.32,"selling_price":0.48,"min_stock":1500}
+  {"name": "Portland Cement 50kg", "code": "MB-CEM-001", "category": "Building Materials", "quantity": 420, "unit": "bags", "purchase_price": 9.5, "selling_price": 13, "min_stock": 100},
+  {"name": "Steel Rebar 12mm", "code": "MB-STL-002", "category": "Steel & Metal", "quantity": 38, "unit": "tons", "purchase_price": 780, "selling_price": 940, "min_stock": 40},
+  {"name": "Exterior Paint 20L", "code": "MB-PNT-004", "category": "Finishing", "quantity": 64, "unit": "drums", "purchase_price": 58, "selling_price": 79, "min_stock": 60},
+  {"name": "River Sand", "code": "MB-SND-006", "category": "Aggregates", "quantity": 145, "unit": "m³", "purchase_price": 14, "selling_price": 19, "min_stock": 50}
  ],
  "clients": [
-  {"name":"Abay Construction PLC","company":"Abay Construction PLC","phone":"+251 911 220 331","email":"procurement@abaycon.com","address":"Bole Road, Addis Ababa"},
-  {"name":"Zewditu Retail Center","company":"Zewditu Trading","phone":"+251 922 118 774","email":"orders@zewditutrading.com","address":"Merkato, Addis Ababa"},
-  {"name":"Highland Builders","company":"Highland Builders Ltd.","phone":"+251 933 552 019","email":"info@highlandbuilders.et","address":"Hawassa, SNNPR"},
-  {"name":"Sunshine Hardware","company":"Sunshine Hardware Shop","phone":"+251 944 907 662","email":"sunshine.hw@gmail.com","address":"Bahir Dar"},
-  {"name":"Nile Valley Developers","company":"Nile Valley Developers PLC","phone":"+251 911 776 245","email":"contracts@nilevalleydev.com","address":"CMC, Addis Ababa"},
-  {"name":"Green Hills Estate","company":"Green Hills Real Estate","phone":"+251 966 331 780","email":"supply@greenhills.et","address":"Ayat, Addis Ababa"}
+  {"name": "Abay Construction PLC", "company": "Abay Construction PLC", "phone": "+251 911 220 331", "email": "procurement@abaycon.com", "address": "Bole Road, Addis Ababa"},
+  {"name": "Zewditu Retail Center", "company": "Zewditu Trading", "phone": "+251 922 118 774", "email": "orders@zewditutrading.com", "address": "Merkato, Addis Ababa"},
+  {"name": "Highland Builders", "company": "Highland Builders Ltd.", "phone": "+251 933 552 019", "email": "info@highlandbuilders.et", "address": "Hawassa, SNNPR"}
  ],
  "suppliers": [
-  {"name":"Addis Steel Mills","company":"Addis Steel Mills Plc","contact":"Ato Girma Wolde","phone":"+251 911 340 552","email":"sales@addissteel.com","products":"Steel Rebar, Cable"},
-  {"name":"Horizon Cement Co.","company":"Horizon Cement Co.","contact":"W/ro Selamawit Fikre","phone":"+251 922 664 118","email":"orders@horizoncement.com","products":"Cement"},
-  {"name":"Blue Nile Traders","company":"Blue Nile Import & Export","contact":"Ato Mesfin Tadesse","phone":"+251 933 210 897","email":"info@bluenile-trade.com","products":"Roofing, PVC Pipe"},
-  {"name":"Rift Valley Timber","company":"Rift Valley Timber PLC","contact":"Ato Biniam Assefa","phone":"+251 944 552 903","email":"sales@rvtimber.et","products":"Plywood"},
-  {"name":"Capital Paint Industries","company":"Capital Paint Industries","contact":"W/ro Hanna Getachew","phone":"+251 955 118 340","email":"orders@capitalpaint.et","products":"Paint"}
+  {"name": "Addis Steel Mills", "company": "Addis Steel Mills Plc", "contact": "Ato Girma Wolde", "phone": "+251 911 340 552", "email": "sales@addissteel.com", "products": "Steel Rebar, Cable"},
+  {"name": "Horizon Cement Co.", "company": "Horizon Cement Co.", "contact": "W/ro Selamawit Fikre", "phone": "+251 922 664 118", "email": "orders@horizoncement.com", "products": "Cement"},
+  {"name": "Capital Paint Industries", "company": "Capital Paint Industries", "contact": "W/ro Hanna Getachew", "phone": "+251 955 118 340", "email": "orders@capitalpaint.et", "products": "Paint"}
  ]
 }

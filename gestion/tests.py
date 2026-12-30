@@ -121,7 +121,7 @@ class GestionTests(TestCase):
 
     def test_demo_seulement_si_vide_puis_effacer(self):
         self.send("demo/")
-        self.assertEqual(Transaction.objects.count(), 22)
+        self.assertEqual(Transaction.objects.count(), 4)
         self.send("demo/", status=400)
         self.send("clear/", {"confirm": "oui"}, 400)
         self.send("clear/", {"confirm": "DELETE"})

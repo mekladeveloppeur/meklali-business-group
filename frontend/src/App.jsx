@@ -1,6 +1,8 @@
 import React, { useState, useMemo, useCallback, useRef, useEffect } from "react";
 import { flushSync } from "react-dom";
 import { api } from "./api.js";
+import logoMark from "./assets/logo-mark.png";
+import logoFull from "./assets/logo-full.png";
 import {
   BarChart, Bar, LineChart, Line, PieChart, Pie, Cell, XAxis, YAxis,
   CartesianGrid, Tooltip, Legend, ResponsiveContainer,
@@ -154,15 +156,12 @@ function recalcTxn(r) {
 }
 
 /* ============================== SMALL UI PARTS ============================== */
+const LOGO_GREEN = "#235437"; // vert du logo officiel
+
 function Logo({ compact }) {
   return (
     <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-      <svg width={compact ? 30 : 36} height={compact ? 30 : 36} viewBox="0 0 40 40" fill="none">
-        <rect width="40" height="40" rx="9" fill={C.forestDeep} />
-        <rect x="8" y="22" width="6" height="10" rx="1.5" fill={C.orange} />
-        <rect x="17" y="16" width="6" height="16" rx="1.5" fill="#F2C9A0" />
-        <rect x="26" y="9" width="6" height="23" rx="1.5" fill={C.white} />
-      </svg>
+      <img src={logoMark} alt={compact ? "Meklali Business Group" : ""} style={{ height: compact ? 40 : 44, display: "block" }} />
       {!compact && (
         <div style={{ lineHeight: 1.05 }}>
           <div style={{ fontFamily: F_DISPLAY, fontWeight: 800, fontSize: 16, color: C.white, letterSpacing: 0.2 }}>
@@ -610,7 +609,7 @@ function Login({ onLogin }) {
     <div style={{ minHeight: "100vh", background: `linear-gradient(160deg, ${C.forestDeep}, ${C.forest})`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: F_BODY, padding: 20 }}>
       <div style={{ width: 380, background: C.white, borderRadius: 16, padding: "34px 32px", boxShadow: "0 30px 60px rgba(0,0,0,0.35)" }}>
         <div style={{ display: "flex", justifyContent: "center", marginBottom: 6 }}>
-          <div style={{ background: C.forest, padding: "10px 14px", borderRadius: 12 }}><Logo /></div>
+          <div style={{ background: LOGO_GREEN, padding: "22px 0", borderRadius: 12, width: "100%", textAlign: "center" }}><img src={logoFull} alt="Meklali Business Group" style={{ width: 170 }} /></div>
         </div>
         <div style={{ textAlign: "center", marginTop: 16, fontFamily: F_BODY, fontSize: 12.5, color: C.sub, fontWeight: 600, letterSpacing: 0.3 }}>
           Business Management System
@@ -879,7 +878,7 @@ export default function App() {
         </header>
 
         <div style={{ padding: 26, flex: 1, overflow: "auto" }} className="content">
-          {page === "dashboard" && <Dashboard agg={agg} activities={activities} lowStock={lowStock} />}
+          {page === "dashboard" && <Dashboard company={db.company} userName={userName} agg={agg} activities={activities} lowStock={lowStock} />}
           {page === "transactions" && (
             <SpreadsheetTable columns={TXN_COLUMNS} data={transactions} {...actions.transactions} exportName="meklali_transactions" typeFilter canEdit={canEditData} />
           )}
@@ -935,10 +934,17 @@ export default function App() {
 }
 
 /* ============================== DASHBOARD ============================== */
-function Dashboard({ agg, activities, lowStock }) {
+function Dashboard({ company, userName, agg, activities, lowStock }) {
   const PIE_COLORS = [C.forest, C.orange, C.forestLight, C.amber, C.green, C.red];
   return (
     <div>
+      <div style={{ display: "flex", alignItems: "center", gap: 18, background: LOGO_GREEN, borderRadius: 12, padding: "14px 22px", marginBottom: 14 }}>
+        <img src={logoMark} alt="" style={{ height: 58 }} />
+        <div>
+          <div style={{ fontFamily: F_DISPLAY, fontWeight: 700, fontSize: 19, color: C.white }}>{company.name}</div>
+          <div style={{ fontSize: 12.5, color: "rgba(255,255,255,0.8)", marginTop: 2 }}>Welcome, {userName}</div>
+        </div>
+      </div>
       <div className="g4" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 14 }}>
         <StatCard label="Total Sales" value={fmtCurrency(agg.totalSales)} accent={C.forest} />
         <StatCard label="Total Purchases" value={fmtCurrency(agg.totalPurchases)} accent={C.orangeDeep} />

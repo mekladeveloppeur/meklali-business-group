@@ -1,0 +1,16 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% block title %}{{ title }} | Meklali Business Group{% endblock %}
+{% block extrastyle %}{{ block.super }}
+<link rel="icon" href="{% static 'img/logo-mark.jpg' %}">
+<style>
+  #header { background: #235437; color: #fff; }
+  #site-name a { display: flex; align-items: center; color: #fff !important; }
+  #site-name img { height: 64px; }
+  .login #header { justify-content: center; padding: 24px; }
+  .login #site-name img { height: 130px; }
+</style>
+{% endblock %}
+{% block branding %}
+<div id="site-name"><a href="{% url 'admin:index' %}"><img src="{% static 'img/logo-full.png' %}" alt="Meklali Business Group"></a></div>
+{% endblock %}

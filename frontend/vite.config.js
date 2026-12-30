@@ -6,6 +6,7 @@ export default defineConfig({
   plugins: [react()],
   build: {
     outDir: "../static/gestion",
+    assetsInlineLimit: 100000, // le logo est inclus dans app.js
     emptyOutDir: true,
     chunkSizeWarningLimit: 1500,
     rollupOptions: { input: "src/main.jsx", output: { entryFileNames: "app.js", inlineDynamicImports: true } },
