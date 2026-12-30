@@ -1,0 +1,19 @@
+{% load static %}
+<a href="{% url 'shop:product_detail' product.slug %}" class="product-card {% if not product.in_stock %}out-of-stock{% endif %}">
+  <div class="product-media">
+    {% if product.image %}
+      <img src="{{ product.image.url }}" alt="{{ product.name }}">
+    {% else %}
+      <img src="{% static 'img/placeholder.svg' %}" alt="{{ product.name }}">
+    {% endif %}
+    {% if product.is_featured %}<span class="product-flag">Vedette</span>{% endif %}
+  </div>
+  <div class="product-body">
+    <span class="product-cat">{{ product.category.name }}</span>
+    <span class="product-name">{{ product.name }}</span>
+    <div class="product-price-row">
+      <span class="product-price">{{ product.price|floatformat:"0g" }} DJF</span>
+      {% if product.old_price %}<span class="product-old-price">{{ product.old_price|floatformat:"0g" }} DJF</span>{% endif %}
+    </div>
+  </div>
+</a>

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}{% if category %}{{ category.name }} — {% endif %}Boutique — Meklali Business Group{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top:56px;">
+  <div class="container">
+    <div class="breadcrumb"><a href="{% url 'shop:home' %}">Accueil</a> / {% if category %}{{ category.name }}{% else %}Boutique{% endif %}</div>
+
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">{% if query %}Résultats{% else %}Boutique{% endif %}</span>
+        <h2>{% if category %}{{ category.name }}{% elif query %}Recherche : "{{ query }}"{% else %}Tous nos produits{% endif %}</h2>
+      </div>
+      <form class="nav-search" method="get" action="{% url 'shop:product_list' %}" style="min-width:260px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" name="q" value="{{ query }}" placeholder="Rechercher un produit…">
+      </form>
+    </div>
+
+    <div class="filter-bar">
+      <a href="{% url 'shop:product_list' %}" class="filter-pill {% if not category %}active{% endif %}">Tout</a>
+      {% for cat in categories %}
+      <a href="{% url 'shop:category_list' cat.slug %}" class="filter-pill {% if category.slug == cat.slug %}active{% endif %}">{{ cat.name }}</a>
+      {% endfor %}
+    </div>
+
+    {% if page_obj.object_list %}
+    <div class="product-grid">
+      {% for product in page_obj %}
+        {% include "shop/_product_card.html" with product=product %}
+      {% endfor %}
+    </div>
+
+    {% if page_obj.paginator.num_pages > 1 %}
+    <div class="pagination">
+      {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}{% if query %}&q={{ query }}{% endif %}">‹</a>{% endif %}
+      {% for num in page_obj.paginator.page_range %}
+        {% if num == page_obj.number %}<span class="current">{{ num }}</span>{% else %}<a href="?page={{ num }}{% if query %}&q={{ query }}{% endif %}">{{ num }}</a>{% endif %}
+      {% endfor %}
+      {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}{% if query %}&q={{ query }}{% endif %}">›</a>{% endif %}
+    </div>
+    {% endif %}
+
+    {% else %}
+    <div class="empty-state">
+      <h3 style="color:var(--forest-900);font-family:var(--font-display);">Aucun produit pour le moment</h3>
+      <p style="margin-top:8px;">Ajoutez des produits depuis l'espace administrateur pour les voir apparaître ici.</p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

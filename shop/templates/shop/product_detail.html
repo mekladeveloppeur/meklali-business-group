@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ product.name }} — Meklali Business Group{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top:56px;">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="{% url 'shop:home' %}">Accueil</a> /
+      <a href="{% url 'shop:category_list' product.category.slug %}">{{ product.category.name }}</a> /
+      {{ product.name }}
+    </div>
+
+    <div class="product-detail">
+      <div>
+        <div class="pd-media">
+          {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+          {% else %}
+            <img src="{% static 'img/placeholder.svg' %}" alt="{{ product.name }}">
+          {% endif %}
+        </div>
+        {% if product.gallery.all %}
+        <div class="pd-gallery">
+          {% for g in product.gallery.all %}
+            <img src="{{ g.image.url }}" alt="{{ product.name }}">
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+
+      <div class="pd-info">
+        <span class="product-cat">{{ product.category.name }}</span>
+        <h1>{{ product.name }}</h1>
+
+        <div class="pd-price">
+          <span class="product-price">{{ product.price|floatformat:"0g" }} DJF</span>
+          {% if product.old_price %}<span class="product-old-price">{{ product.old_price|floatformat:"0g" }} DJF</span>{% endif %}
+        </div>
+
+        <div style="margin-top:16px;">
+          {% if product.in_stock %}
+            <span class="stock-pill in">{% include "shop/_icons.html" with icon="check" %} En stock</span>
+          {% else %}
+            <span class="stock-pill out">Rupture de stock</span>
+          {% endif %}
+        </div>
+
+        {% if product.description %}
+        <p class="pd-desc">{{ product.description|linebreaks }}</p>
+        {% endif %}
+
+        <div class="pd-actions">
+          <a href="https://wa.me/{{ contact_whatsapp }}?text=Bonjour%2C%20je%20suis%20intéressé(e)%20par%20{{ product.name|urlencode }}" target="_blank" rel="noopener" class="btn btn-primary">Commander sur WhatsApp</a>
+          <a href="mailto:{{ contact_email }}?subject=Commande%20-%20{{ product.name|urlencode }}" class="btn btn-dark">Écrire un e-mail</a>
+        </div>
+
+        <div class="pd-meta">
+          <span>Livraison rapide et sûre à Djibouti</span>
+          <span>Shopping sécurisé — satisfaction garantie</span>
+        </div>
+      </div>
+    </div>
+
+    {% if related %}
+    <div class="section-head" style="margin-top:80px;">
+      <div>
+        <span class="eyebrow">À voir aussi</span>
+        <h2>Autres produits {{ product.category.name }}</h2>
+      </div>
+    </div>
+    <div class="product-grid">
+      {% for p in related %}
+        {% include "shop/_product_card.html" with product=p %}
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

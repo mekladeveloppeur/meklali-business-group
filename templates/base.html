@@ -1,0 +1,110 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Meklali Business Group{% endblock %}</title>
+  <meta name="description" content="Meklali Business Group — Shopping, Fashion, Electronics, Gifts, Home & More à Djibouti. Qualité, confiance, service.">
+  <link rel="icon" href="{% static 'img/logo-mark.jpg' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="{% url 'shop:home' %}" class="brand">
+        {% include "includes/logo_mark.html" %}
+        <div class="brand-text">
+          <div class="name">MEKLALI</div>
+          <div class="tagline">Business Group</div>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="{% url 'shop:home' %}">Accueil</a></li>
+          <li><a href="{% url 'shop:product_list' %}">Boutique</a></li>
+          {% for cat in nav_categories %}
+          <li><a href="{% url 'shop:category_list' cat.slug %}">{{ cat.name }}</a></li>
+          {% endfor %}
+          <li><a href="{% url 'shop:home' %}#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <form class="nav-search" action="{% url 'shop:product_list' %}" method="get">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" name="q" placeholder="Rechercher un produit…">
+        </form>
+        <a href="{% url 'shop:product_list' %}" class="btn btn-dark" style="padding:10px 20px;font-size:13.5px;">Voir la boutique</a>
+        <button class="burger" aria-label="Menu" aria-expanded="false">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0e2419" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="{% url 'shop:home' %}" class="brand">
+            {% include "includes/logo_mark.html" %}
+            <div class="brand-text">
+              <div class="name">MEKLALI</div>
+              <div class="tagline">Business Group</div>
+            </div>
+          </a>
+          <p>Une entreprise dynamique et centrée sur le client, engagée à offrir des produits de qualité et un service d'exception. Nous construisons des relations durables basées sur la confiance et l'excellence.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Catégories</h4>
+          <ul>
+            {% for cat in nav_categories %}
+            <li><a href="{% url 'shop:category_list' cat.slug %}">{{ cat.name }}</a></li>
+            {% empty %}
+            <li>Shopping</li><li>Fashion</li><li>Electronics</li><li>Gifts</li><li>Home &amp; More</li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Entreprise</h4>
+          <ul>
+            <li><a href="{% url 'shop:home' %}">À propos</a></li>
+            <li><a href="{% url 'shop:product_list' %}">Boutique</a></li>
+            <li><a href="{% url 'shop:home' %}#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li>{{ contact_phone }}</li>
+            <li>{{ contact_email }}</li>
+            <li>Djibouti, Balbala<br>République de Djibouti</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© {% now "Y" %} Meklali Business Group. Tous droits réservés.</span>
+        <span>Qualité · Confiance · Service</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{% static 'js/main.js' %}"></script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

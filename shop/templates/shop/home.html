@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Meklali Business Group — Qualité · Confiance · Service{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+  <div class="hero-split"></div>
+  <div class="hero-grain"></div>
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow">Djibouti · Balbala</span>
+      <h1>Votre partenaire de confiance pour des produits <span>de qualité</span></h1>
+      <p class="lede">Meklali Business Group propose une large gamme de produits — mode, électronique, cadeaux et maison — pour rendre votre quotidien plus simple et meilleur.</p>
+      <div class="hero-cta">
+        <a href="{% url 'shop:product_list' %}" class="btn btn-primary">Découvrir la boutique</a>
+        <a href="#contact" class="btn btn-outline">Nous contacter</a>
+      </div>
+      <div class="hero-trust">
+        <div><strong>5+</strong><span>Catégories de produits</span></div>
+        <div><strong>100%</strong><span>Shopping sécurisé</span></div>
+        <div><strong>24/7</strong><span>Service client</span></div>
+      </div>
+    </div>
+
+    <div class="hero-stage">
+      <div class="float-card card-a">
+        <img src="{% static 'img/hero-products.jpg' %}" alt="Produits Meklali">
+        <div class="float-badge">Nouveau</div>
+      </div>
+      <div class="float-card card-b">
+        <img src="{% static 'img/hero-fashion.jpg' %}" alt="Mode Meklali">
+      </div>
+      <div class="float-card card-c">
+        <span class="tag">LIVRAISON</span>
+        <strong>Rapide &amp; sûre</strong>
+        <span style="font-size:12.5px;opacity:.8;">Partout à Djibouti</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Nos catégories</span>
+        <h2>Tout ce dont vous avez besoin, au même endroit</h2>
+      </div>
+      <p>Du shopping quotidien à l'électronique, en passant par les cadeaux et l'aménagement de la maison.</p>
+    </div>
+
+    <div class="cat-grid">
+      {% for cat in categories %}
+      <a href="{% url 'shop:category_list' cat.slug %}" class="cat-card">
+        <div class="cat-icon">
+          {% include "shop/_icons.html" with icon=cat.icon %}
+        </div>
+        <h3>{{ cat.name }}</h3>
+        <p>{{ cat.description|default:"Découvrir la sélection" }}</p>
+      </a>
+      {% empty %}
+      {% for icon, label in default_categories %}
+      <div class="cat-card">
+        <div class="cat-icon">{% include "shop/_icons.html" with icon=icon %}</div>
+        <h3>{{ label }}</h3>
+        <p>Bientôt disponible</p>
+      </div>
+      {% endfor %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if featured %}
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Sélection</span>
+        <h2>Produits mis en avant</h2>
+      </div>
+      <a href="{% url 'shop:product_list' %}" class="btn btn-dark">Toute la boutique</a>
+    </div>
+    <div class="product-grid">
+      {% for product in featured %}
+        {% include "shop/_product_card.html" with product=product %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="why-band">
+      <div class="why-copy">
+        <span class="eyebrow" style="color:#f4ac42;">Pourquoi nous choisir</span>
+        <h2>Nous livrons plus que des produits, nous livrons la confiance.</h2>
+        <p>Chaque commande est traitée avec le même soin — de la sélection à la livraison — pour que vous receviez exactement ce que vous attendez.</p>
+        <a href="{% url 'shop:product_list' %}" class="btn btn-primary">Commencer mes achats</a>
+      </div>
+      <ul class="why-list">
+        <li>{% include "shop/_icons.html" with icon="check" %} Qualité garantie sur chaque produit</li>
+        <li>{% include "shop/_icons.html" with icon="check" %} Meilleurs prix du marché</li>
+        <li>{% include "shop/_icons.html" with icon="check" %} Large variété de produits</li>
+        <li>{% include "shop/_icons.html" with icon="check" %} Service rapide et fiable</li>
+        <li>{% include "shop/_icons.html" with icon="check" %} Satisfaction client garantie</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="footer-cta">
+      <div>
+        <h2>Une question ? Écrivez-nous.</h2>
+        <p>{{ contact_phone }} · {{ contact_email }} · Djibouti, Balbala</p>
+      </div>
+      <a href="mailto:{{ contact_email }}" class="btn btn-dark">Envoyer un e-mail</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
